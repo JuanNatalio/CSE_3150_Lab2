@@ -121,7 +121,7 @@ TEST_CASE("Array Composition Tests") {
 
 TEST_CASE("Simulation: Ratio of well-balanced lists") {
     srand(time(0));
-    vector<int> nValues = {3, 4, 5, 6, 7};
+    vector<int> nValues = {3, 4, 5, 6, 7, 100000};
 
     for (int n : nValues) {
         int totalSimulations = 10000;
@@ -145,9 +145,7 @@ TEST_CASE("Simulation: Ratio of well-balanced lists") {
         cout << "\nn=" << n
              << " | well-balanced: " << wellBalancedCount
              << " / " << totalSimulations
-             << " | ratio: " << fixed << setprecision(4) << proportion
-             << " | theoretical: " << theoretical
-             << " | error: " << abs(proportion - theoretical) * 100 << "%" << endl;
+             << " | ratio: " << fixed << setprecision(4) << proportion;
 
         CHECK(abs(proportion - theoretical) < 0.03);
     }
