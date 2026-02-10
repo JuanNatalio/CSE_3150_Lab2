@@ -1,9 +1,14 @@
 #include "balanced_lists.h"
-#include <iostream>
 #include <cstdlib>
 #include <vector>
 
 using namespace std;
+
+void fillArray(vector<int>& arr, int n) {
+    arr.resize(2 * n);
+    for (int i = 0; i < n; i++) arr[i] = 1;
+    for (int i = n; i < 2 * n; i++) arr[i] = -1;
+}
 
 void fisherYatesShuffle(vector<int>& arr) {
     int n = arr.size();
@@ -46,31 +51,4 @@ bool hasBothNegativeAndPositivePrefixSums(const vector<int>& arr) {
         if (prefixSum > 0) hasPositive = true;
     }
     return hasNegative && hasPositive;
-}
-
-pair<int, int> countOnesAndNegOnes(const vector<int>& arr) {
-    int ones = 0, negOnes = 0;
-    for (int val : arr) {
-        if (val == 1) ones++;
-        else if (val == -1) negOnes++;
-    }
-    return {ones, negOnes};
-}
-
-void printSequence(const vector<int>& arr) {
-    cout << "Sequence: ";
-    for (int val : arr) {
-        cout << (val == 1 ? "(" : ")");
-    }
-    cout << endl;
-}
-
-void printPrefixSums(const vector<int>& arr) {
-    int prefixSum = 0;
-    cout << "Prefix sums: ";
-    for (int val : arr) {
-        prefixSum += val;
-        cout << prefixSum << " ";
-    }
-    cout << endl;
 }
